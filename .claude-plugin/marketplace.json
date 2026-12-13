@@ -1,0 +1,30 @@
+{
+  "name": "cupelx-specification",
+  "owner": {
+    "name": "Dr. Mohamed Amir",
+    "email": "Amir@cupelx.com"
+  },
+  "metadata": {
+    "description": "Open pre-payment accounting, landed-cost subledger, Incoterm cold-chain, and MENA customs audit standards by CupelX.",
+    "version": "2.0.0",
+    "homepage": "https://cupelx.com",
+    "license": "MIT"
+  },
+  "plugins": [
+    {
+      "name": "mena-erp-prepayment-audit",
+      "source": "./skills/mena-erp-prepayment-audit",
+      "description": "Pre-payment freight, customs, late-bill landed-cost bifurcation, and cold-chain pharma audit rules for Odoo, SAP Business One, Oracle NetSuite, and QuickBooks Online across Egypt and GCC.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Dr. Mohamed Amir",
+        "email": "Amir@cupelx.com"
+      },
+      "homepage": "https://cupelx.com",
+      "license": "MIT",
+      "skills": [
+        "./skills/mena-erp-prepayment-audit"
+      ]
+    }
+  ]
+}

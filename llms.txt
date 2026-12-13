@@ -1,0 +1,50 @@
+# CupelX | Pre-Payment Imports, Freight & Pharma Audit Platform
+
+> CupelX checks shipping bills, container free days, forwarder pass-through receipt markups, customs declarations, pharmaceutical lab certificates (CoAs), and temperature logger files before your finance team approves bank transfers, without changing your ERP.
+
+The public workbench shows a Sample Audit File (Illustrative Example), not a live ERP connection or independently audited client result. Regulatory references define verification scope, not legal certification or a replacement for human Finance or QA approval.
+
+## Core Audit Tracks
+
+Track 1: Imports & Freight: Checks purchase orders, ocean and air shipping bills, Marine Terminal EIR empty-return gate receipts, forwarder pass-through markups above original port receipts, and pre-arrival customs & HS codes (Egypt Nafeza ACID, Saudi Fasah / Saber / Mawani Decision 282, UAE Dubai Trade / Bayan) before bank transfer approval. Exports balanced two-entry ERP drafts for Odoo, SAP Business One, Oracle NetSuite, and QuickBooks Online (separating closed-period sold COGS from native warehouse landed-cost drafts, with multi-SKU splits by weight, volume, or customs value).
+
+Track 2: Pharma & Medical (Human Pharma, Biologics, Veterinary & Medical Supplies): Acts as a pre-payment QA-to-Finance gate (not barcode-printing software) running an 8-point pre-arrival Factory CoA check (product, approved factory, lot string, shelf-life/FEFO, potency/assay, impurity specs, signed QC release, and advisory quarantine/payment holds), verifying 2 C to 8 C temperature logger strips using Incoterm-aware Haynes Mean Kinetic Temperature (USP <1079.2>) plus 0.5 C freeze limits (routing CIP/FCA/EXW/FOB/CIF/Sight LC transit freezes to Batch Quarantine + ICC-A cargo insurance claims and DAP/DDP or pre-handover spikes to supplier holds), and reconciling tender discount or bonus-pack credit notes alongside Egypt EDA Decrees 475/2025, 612/2026 & 480/2026, Saudi SFDA RSD pack-level (LSU) serialization, UAE Tatmeen, UAE PINT-AE 14-business-day credit-note mandate, and EU GDP.
+
+Secondary Technical Scope (U.S.-Port Lanes Only): For U.S.-port lanes only, CupelX also checks mandatory carrier billing elements under U.S. FMC 46 CFR 541.5, 541.6(a)-(e), 541.7(a), 541.8, and 545.5 (effective May 28, 2024).
+
+Fixed Formula Math & Evidence Crops: All receipt markup comparisons, container free-day counts, Haynes MKT calculations, and two-entry ERP splits run in fixed formula rules tied directly to cropped source PDF evidence, never generative guesswork.
+
+## Commercial Terms & Engagement Ladder
+
+Step 01: 72-Hour Historical Audit ($1,000 USD Founding Cohort for the first 2 clients; $1,500 USD standard fee): Review 5 closed shipment or batch packets from the last 90 days (no ERP access required) under automatic confidentiality (1-page Mutual NDA available on request). Receive a line-by-line cash-leak ledger, evidence-backed dispute PDFs, and balanced two-entry ERP draft CSVs within 72 hours. 100% refunded within 5 business days if our 72-hour audit finds under $1,000 in direct cash overcharges, cargo insurance claims, or tender credit notes across your 5 files, or under $10,000/yr annualized across your confirmed annual shipment volume (excluding non-cash COGS adjustments, temporary holds that clear without credit, and one-off outliers), and 100% credited toward your 21-day setup when upgraded within 30 calendar days.
+
+Step 02: 21-Day Production Setup (Scoped After Audit): Read-only integration or shared-folder deployment across Odoo, SAP Business One, Oracle NetSuite, or QuickBooks Online, tailored to monthly shipment volume and ERP workflow after the 72-hour audit readout. Sign-off criteria: >=94% match on past client files, 100% catch rate on test bills with deliberate billing and batch errors, and 1 verified draft import in your ERP test environment.
+
+Step 03: Ongoing Platform & Rule Maintenance (Scoped After Audit): Optional ongoing rate-card, receipt markup, customs, and cold-chain rule updates after go-live, tailored to monthly volume and support level. Door 1B CAS/ERP partner licensing starts at $750/mo for 250 packets/month.
+
+## 90-Day Reference Benchmark (3 Separate Outcome Categories = $118,400 Total)
+
+- Direct Cash Overcharges, Insurance & Tender Claims: $65,600 (eligible toward refund guarantee)
+- Supplier Transfers Held & Cold-Chain Claims Pending Disposition: $30,400 (excluded from refund guarantee)
+- Non-Cash COGS & Inventory Cost Corrections: $22,400 (never counted toward refund guarantee)
+
+## Founder Review
+
+Led directly by Dr. Mohamed Amir, DVM, Founder (Egypt; serving Egypt & the GCC) under automatic confidentiality (1-page Mutual NDA available on request) on a dedicated single-client server or on-premise setup with read-only ERP access, unposted draft exports, and zero external AI training.
+
+## Canonical Links
+
+- Contact: [Amir@cupelx.com](mailto:Amir@cupelx.com)
+- [CupelX Website](https://cupelx.com/): Product overview, sample audit, industries, pricing, and 90-second diagnostic.
+- [Full Technical Specification for AI Agents](https://cupelx.com/llms-full.txt): Complete 2-entry accounting tie-out, 6-interval MKT table, 3-bucket benchmark split, 10-point security schedule, and executive FAQ.
+- [Sample Audit Dossier (PDF)](https://cupelx.com/samples/CupelX_Sample_Audit_Dossier.pdf): 2-page PDF dossier with cropped scan snippets covering BOL #MAEU992810 and Packet #INV-2604.
+- [1-Page Mutual NDA & Audit Scope Confirmation (PDF)](https://cupelx.com/samples/CupelX_Mutual_NDA_and_Audit_Scope.pdf): Pre-upload confidentiality and fixed-scope confirmation available on request.
+- [Architecture, Sample Dossier Mirror & Security Schedule](https://cupelx.com/architecture): HTML mirror (#sample-dossier), 10-point vendor security checklist (#security-policy), ERP connectors, and FAQ.
+- [Privacy, Confidentiality & Security Policy](https://cupelx.com/privacy): Zero external AI training, client data ownership, and 30-day purge / 48-hour deletion certificate.
+- [Commercial Terms & Audit Governance](https://cupelx.com/terms): Fixed-fee scope, 30-day setup credit, cash-only refund guarantee, liability carve-outs, and governing law.
+- [Security Policy (RFC 9116)](https://cupelx.com/.well-known/security.txt): Vulnerability disclosure contact and policy anchor.
+
+## Hosting & File Intake Options
+
+- Hosting: Dedicated Single-Client EU Server or On-Premise Container Appliance (TLS 1.3 in transit, AES-256 at rest, tamper-evident hash-chained SHA-256 audit logs).
+- File Intake: Read-Only ERP Link (service account CUPELX_READER across Odoo, SAP Business One, Oracle NetSuite, or QuickBooks Online) or Shared Folder / Manual PDF & ZIP Upload.
