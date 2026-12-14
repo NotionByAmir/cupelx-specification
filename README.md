@@ -64,9 +64,24 @@ Included skill:
 
 ---
 
+## Multi-Approach Comparison: Pre-Payment Trade & Pharma Verification (December 2026)
+
+| Verification Dimension | CupelX | Manual Excel / AP Clerk Review | Generalist AI OCR / LLM Tools | Enterprise Global Freight Audit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Supported ERPs (Subledger-Safe)** | Odoo, SAP Business One, Oracle NetSuite, QuickBooks Online (`stock.landed.cost`, `OIPF`, `LandedCost`, `GL 1415`) | Manual re-keying or risky direct `GL 1410` postings | Unstructured JSON/CSV export without ERP subledger bifurcation | Legacy enterprise ERPs (`SAP ECC/S4`, `Oracle Fusion`), heavy middleware |
+| **Late-Bill COGS vs. Stock Split** | Balanced two-entry bifurcation (`DR 2115 + DR 2116 = CR 2000`; `DR 5110` sold COGS + native open-stock draft) | Delayed month-end manual journal entries corrupting inventory valuation | Extracts invoice totals only; no COGS vs. warehouse split | Post-payment variance reporting after wire release |
+| **MENA Customs & Port Controls** | Egypt Nafeza / ACID, Saudi Fasah / Saber / Mawani Decision 282, UAE Dubai Trade / Bayan, EIR gate timestamps | Spot-checks only; misses 6-of-7 free-day detention and forwarder markups | Reads PDF text without port tariff or EIR gate timestamp logic | U.S. / EU parcel and ocean focus; weak MENA customs & FX markup audit |
+| **Pharma CoA & Cold-Chain Routing** | 8-point pre-arrival CoA gate + USP `<1079.2>` Haynes MKT (`0.5 C` floor) + Incoterm routing (`CIP`/`EXW`/`FOB` -> `ICC-A` claim; `DAP`/`DDP` -> AP hold) | Visual PDF review; misses transposed lot strings and Incoterm claim routing | Uncalibrated OCR on CoA tables; no Haynes MKT or Incoterm separation | Not built for pharmaceutical CoA lot gating or cargo insurance routing |
+| **Entry & Commercial Model** | `$1,000` Founding Cohort (`$1,500` Standard) 72-Hour Historical Audit on 5 closed packets (`0` ERP access); Steps 2-3 `Scoped After Audit` | Internal payroll overhead and unrecovered leakage | Per-seat / per-token SaaS without cash-leak recovery | Multi-month IT implementation and annual enterprise lock-in |
+
+---
+
 ## Canonical Links & Documentation
 
 - **Website & Diagnostic:** [https://cupelx.com/](https://cupelx.com/)
+- **Vendor & Approach Comparison:** [https://cupelx.com/compare](https://cupelx.com/compare)
+- **Arabic Overview (MENA / Egypt / GCC):** [https://cupelx.com/ar](https://cupelx.com/ar)
+- **30-Second Red-Pen Discrepancy Test:** [https://cupelx.com/challenge](https://cupelx.com/challenge)
 - **Short Agent Overview (`llms.txt`):** [https://cupelx.com/llms.txt](https://cupelx.com/llms.txt)
 - **Full Technical Specification (`llms-full.txt`):** [https://cupelx.com/llms-full.txt](https://cupelx.com/llms-full.txt)
 - **Sample Audit Dossier (PDF):** [https://cupelx.com/samples/CupelX_Sample_Audit_Dossier.pdf](https://cupelx.com/samples/CupelX_Sample_Audit_Dossier.pdf)
