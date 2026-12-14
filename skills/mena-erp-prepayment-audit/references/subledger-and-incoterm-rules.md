@@ -38,18 +38,18 @@ MKT_C  = MKT_K - 273.15
 
 Constants: `dH = 83.144 kJ/mol = 83144.0 J/mol`, `R = 8.314472 J/(mol*K)`, `dH / R = 10000.0 K` (approx. `9999.9134 K`).
 
-Worked 6-interval strip (`#INV-4091`, `2,400` vials @ `$20.00`, `CIP Airport`):
+Worked 6-interval strip (`#INV-2604` / `#INV-4091`, `2,400` vials @ `$20.00`, `CIP Airport`, `AWB #176-88412090`):
 
 | Interval | Temp (C) | Stage | Limit Check |
 | :--- | :--- | :--- | :--- |
-| `00:00 - 00:47` | `4.2 C` | Cold-room staging | Within `2 C - 8 C` |
-| `00:47 - 01:34` | `5.1 C` | Airport reefer transit | Within `2 C - 8 C` |
-| `01:34 - 02:21` | `6.4 C` | Customs tarmac transfer | Within `2 C - 8 C` |
-| `02:21 - 03:08` | `14.6 C` | `47 min` upper ambient inspection spike | Above `8.0 C` |
-| `03:08 - 03:55` | `5.8 C` | Reefer recovery | Within `2 C - 8 C` |
-| `03:55 - 04:42` | `-1.2 C` | `47 min` sub-zero dip | **WHO/GDP `<= 0.5 C` freeze alarm** |
+| `00:00 - 00:47 UTC` | `4.2 C` | Cold-room staging | Within `2 C - 8 C` |
+| `00:47 - 01:34 UTC` | `5.1 C` | Airport reefer transit | Within `2 C - 8 C` |
+| `01:34 - 02:21 UTC` | `6.4 C` | Customs tarmac transfer | Within `2 C - 8 C` |
+| `02:21 - 03:08 UTC` | `14.6 C` | `47 min` upper ambient inspection spike | Above `8.0 C` |
+| `03:08 - 03:55 UTC` | `5.8 C` | Reefer recovery | Within `2 C - 8 C` |
+| `03:55 - 04:42 UTC` | `-1.2 C` | `47 min` sub-zero dip (post-handover) | **`CupelX <= 0.5 C pre-freeze alert (< 0.0 C potential freeze excursion)`** |
 
-Result: On `2 C to 8 C` `"Do Not Freeze"` biologics, `Haynes MKT = 7.22 C` is pulled falsely below `8.0 C` by the `-1.2 C` dip despite the `14.6 C` (`47 min`) upper spike, triggering **QA Quarantine pending manufacturer stability assessment**.
+Result: On `2 C to 8 C` `"Do Not Freeze"` biologics, `Haynes MKT = 7.22 C` is pulled falsely below `8.0 C` by the `-1.2 C` dip (`03:55 to 04:42 UTC` on `AWB #176-88412090`) despite the `14.6 C` (`47 min`) upper spike. `USP <1079.2>` states MKT does not clear freeze excursions on biologics, and WHO vaccine freeze indicators trigger at `-0.5 C for 60 minutes`, triggering **QA Quarantine pending manufacturer stability assessment**. On `#INV-2604`, the `$48,000.00` wire remains held due to the independent `2604B1` vs `260481` CoA batch mismatch while the post-handover `CIP` freeze routes separately to seller-arranged `ICC (A)` cargo claim documentation + 14-day Montreal Convention carrier notice (insurer decides coverage; defective seller packing preserves seller claim).
 
 ---
 
@@ -57,10 +57,10 @@ Result: On `2 C to 8 C` `"Do Not Freeze"` biologics, `Haynes MKT = 7.22 C` is pu
 
 | Incoterm / Point of Excursion | Financial & Policy Routing | Correct Pre-Wire Action | Wrong Action to Prevent |
 | :--- | :--- | :--- | :--- |
-| **`CIP`** post-handover (after checking first-carrier handover timestamp) | Seller-procured **`ICC (A)`** cargo insurance policy | **QA Quarantine pending manufacturer stability assessment + seller-procured `ICC (A)` cargo insurance claim file + 14-day Montreal Convention AWB carrier damage notice** (`$5,675.00` = `250 vials x $20.00` invoice value = `$5,000.00` base, insured to `>= $5,500.00` at `CIP` `110%` valuation, plus `$675.00` documented QA stability & survey schedule, subject to policy survey/sue-and-labor clauses) | Auto-blocking supplier wire when handover occurred cleanly and seller thermal packaging was non-defective |
-| **`FCA` / `FOB`** (or `EXW`) post-handover | **Buyer's own cargo policy** | **QA Quarantine pending manufacturer stability assessment** + cargo claim filed under **buyer's own cargo policy** + carrier notice | Treating post-handover `FCA`/`FOB` transit damage as seller-insured `CIP` or blocking supplier wire |
-| **`DAP` / `DDP`** or pre-handover excursion (or defective seller thermal packaging) | Seller | **Supplier Payment Hold** pending disposition | Releasing wire before QA clearance |
-| CoA Batch/Lot Mismatch (`2604B1` vs `260481`) | Seller documentary defect | **Advisory QA Quarantine + Supplier Payment Hold** | Auto-receiving mismatched lot into FEFO stock |
+| **`CIP`** post-handover (`03:55 to 04:42 UTC` on `AWB #176-88412090`, after checking first-carrier handover timestamp) | Seller-arranged **`ICC (A)`** cargo insurance policy (insurer decides coverage) | **QA Quarantine pending manufacturer stability assessment + seller-arranged `ICC (A)` cargo claim documentation + 14-day Montreal Convention carrier notice** (`$5,675.00` = `250 vials x $20.00` invoice value = `$5,000.00` base, insured to `>= $5,500.00` at `CIP` `110%` valuation, plus `$675.00` documented QA stability & survey schedule, subject to policy survey/sue-and-labor clauses) | Auto-blocking supplier wire when handover occurred cleanly and seller packing was non-defective |
+| **`FCA` / `FOB`** (or `EXW`) post-handover | **Buyer's own policy if arranged** (insurer decides coverage) | **QA Quarantine pending manufacturer stability assessment** + cargo claim filed under **buyer's own policy if arranged** + carrier notice | Treating post-handover `FCA`/`FOB` transit damage as seller-insured `CIP` or blocking supplier wire |
+| **`DAP` / `DDP`** or pre-handover excursion (or defective seller packing) | Seller | **Supplier Payment Hold** pending disposition (defective seller packing preserves seller claim) | Releasing wire before QA clearance |
+| CoA Batch/Lot Mismatch (`2604B1` vs `260481` on `#INV-2604`) | Independent seller documentary defect | **Advisory QA Quarantine + `$48,000.00` Supplier Payment Hold** (independent of post-handover `CIP` freeze claim file) | Auto-receiving mismatched lot into FEFO stock or conflating CoA hold with transit freeze |
 
 ---
 
