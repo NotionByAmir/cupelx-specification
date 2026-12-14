@@ -26,7 +26,7 @@ SKU quantity split (`1,000` units `SKU-4410`): `600` sold in closed prior month 
 
 ---
 
-## 2. Deterministic Haynes MKT Formula & 6-Interval Worked Table
+## 2. Rule-Based Haynes MKT Formula & 6-Interval Worked Table
 
 Formula (USP `<1079.2>`):
 
@@ -45,27 +45,30 @@ Worked 6-interval strip (`#INV-4091`, `2,400` vials @ `$20.00`, `CIP Airport`):
 | `00:00 - 00:47` | `4.2 C` | Cold-room staging | Within `2 C - 8 C` |
 | `00:47 - 01:34` | `5.1 C` | Airport reefer transit | Within `2 C - 8 C` |
 | `01:34 - 02:21` | `6.4 C` | Customs tarmac transfer | Within `2 C - 8 C` |
-| `02:21 - 03:08` | `14.6 C` | Brief ambient inspection spike | Above `8.0 C` |
+| `02:21 - 03:08` | `14.6 C` | `47 min` upper ambient inspection spike | Above `8.0 C` |
 | `03:08 - 03:55` | `5.8 C` | Reefer recovery | Within `2 C - 8 C` |
-| `03:55 - 04:42` | `-1.2 C` | 47-min sub-zero dip | **Breaches `0.5 C` freeze floor** |
+| `03:55 - 04:42` | `-1.2 C` | `47 min` sub-zero dip | **WHO/GDP `<= 0.5 C` freeze alarm** |
 
-Result: `Haynes MKT = 7.22 C` (appears acceptable on mean alone, yet `250` vials froze).
+Result: On `2 C to 8 C` `"Do Not Freeze"` biologics, `Haynes MKT = 7.22 C` is pulled falsely below `8.0 C` by the `-1.2 C` dip despite the `14.6 C` (`47 min`) upper spike, triggering **QA Quarantine pending manufacturer stability assessment**.
 
 ---
 
-## 3. Incoterm-First Exception Routing Matrix
+## 3. First-Carrier Handover & Incoterms 2020 Exception Routing Matrix
 
-| Incoterm / Point of Excursion | Financial Liability | Correct Pre-Wire Action | Wrong Action to Prevent |
+| Incoterm / Point of Excursion | Financial & Policy Routing | Correct Pre-Wire Action | Wrong Action to Prevent |
 | :--- | :--- | :--- | :--- |
-| `EXW`, `FCA`, `FOB`, `CIP`, `CIF`, `Sight LC` (transit freeze) | Buyer / Cargo Insurer | **Batch Quarantine + `ICC-A` Cargo Insurance Claim** (`$5,675.00` = `250` vials `$5,000` + `$675` re-assay) | Blocking foreign supplier wire |
-| `DAP`, `DDP`, or pre-handover excursion | Seller | **Supplier AP Wire Hold** pending credit or replacement | Releasing wire before QA clearance |
-| CoA Batch/Lot Mismatch (`2604B1` vs `260481`) | Seller documentary defect | **Advisory QA Quarantine + Supplier Wire Hold** | Auto-receiving mismatched lot into FEFO stock |
+| **`CIP`** post-handover (after checking first-carrier handover timestamp) | Seller-procured **`ICC (A)`** cargo insurance policy | **QA Quarantine pending manufacturer stability assessment + seller-procured `ICC (A)` cargo insurance claim file + 14-day Montreal Convention AWB carrier damage notice** (`$5,675.00` = `250 vials x $20.00` invoice value = `$5,000.00` base, insured to `>= $5,500.00` at `CIP` `110%` valuation, plus `$675.00` documented QA stability & survey schedule, subject to policy survey/sue-and-labor clauses) | Auto-blocking supplier wire when handover occurred cleanly and seller thermal packaging was non-defective |
+| **`FCA` / `FOB`** (or `EXW`) post-handover | **Buyer's own cargo policy** | **QA Quarantine pending manufacturer stability assessment** + cargo claim filed under **buyer's own cargo policy** + carrier notice | Treating post-handover `FCA`/`FOB` transit damage as seller-insured `CIP` or blocking supplier wire |
+| **`DAP` / `DDP`** or pre-handover excursion (or defective seller thermal packaging) | Seller | **Supplier Payment Hold** pending disposition | Releasing wire before QA clearance |
+| CoA Batch/Lot Mismatch (`2604B1` vs `260481`) | Seller documentary defect | **Advisory QA Quarantine + Supplier Payment Hold** | Auto-receiving mismatched lot into FEFO stock |
 
 ---
 
-## 4. Regional Regulatory & Customs Control Scope
+## 4. Regional Regulatory & Document-Level Verification Scope
 
-- **Egypt:** `Nafeza / ACID` pre-arrival manifest & HS-code master alignment; `EDA Decrees 475/2025, 612/2026 & 480/2026` pricing/FX and pharma batch release controls.
+Document-level compliance verification only (zero claim of direct government portal write-APIs):
+
+- **Egypt:** `Nafeza / ACID` pre-arrival manifest & HS-code master alignment; **`Egypt EDA Decrees 475/2025 and 612/2026`** batch release and pharmaceutical price-cap controls.
 - **Saudi Arabia:** `Fasah / Saber` & **`Mawani Decision 282`** port billing & container free-time audit; **`SFDA RSD`** pack-level (`LSU`) serialization alignment.
-- **UAE:** `Dubai Trade / Bayan` customs & port receipt audit; **`Tatmeen`** track-and-trace; **`PINT-AE`** 14-business-day tender credit-note reconciliation.
+- **UAE:** `Dubai Trade / Bayan` customs & port receipt audit; **`Tatmeen`** track-and-trace; **`UAE PINT-AE`** e-invoicing credit-note specification (`14-business-day` workflow).
 - **U.S.-Port Lanes Only:** U.S. FMC `46 CFR 541.5, 541.6(a)-(e), 541.7(a), 541.8, and 545.5` carrier detention/demurrage element checks (never applied to MENA shipments).

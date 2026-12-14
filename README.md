@@ -1,6 +1,6 @@
 # CupelX | Technical Specification & Agent Skills Package
 
-> Deterministic pre-payment freight, customs, late-bill landed-cost bifurcation, and pharmaceutical cold-chain audit rules for Egypt, GCC, and international trade teams.
+> Pre-payment shipping, customs, and pharmaceutical CoA verification rules, late-bill landed-cost bifurcation, and cold-chain audit rules for Egypt, GCC, and international trade teams.
 
 CupelX checks shipping bills, Marine Terminal EIR container gate receipts, forwarder pass-through receipt markups, pre-arrival customs declarations, factory Certificates of Analysis (CoA), and temperature logger files before finance approves bank transfers, without changing your ERP.
 
@@ -33,13 +33,13 @@ Included skill:
 - **Pre-Wire Freight & MENA Customs:** Checks Marine Terminal EIR empty-return gate timestamps against contracted free days, forwarder pass-through receipt markups against original port receipts, and pre-arrival broker draft HS codes against the approved SKU master across **Egypt Nafeza / ACID**, **Saudi Fasah / Saber / Mawani Decision 282**, and **UAE Dubai Trade / Bayan**.
 - **Secondary U.S.-Port Lane Scope:** On U.S.-port lanes only, checks carrier billing elements under U.S. FMC `46 CFR 541.5, 541.6(a)-(e), 541.7(a), 541.8, and 545.5`. Never applies U.S. FMC or U.S. tender rules to MENA shipments.
 
-### Track 2: Pharma, Veterinary & Medical Cold-Chain Spine
+### Track 2: Pharma, Veterinary & Medical Cold-Chain Verification
 
 - **8-Point Pre-Arrival CoA Gate:** Verifies product and strength, approved manufacturer, exact batch/lot string (`Invoice 2604B1` vs. `Factory CoA 260481`), FEFO remaining shelf-life, potency/assay, impurity/microbiology specs, signed factory QA release, and advisory quarantine or payment hold status.
-- **Incoterm-First Cold-Chain Routing (USP `<1079.2>`):** Computes deterministic Haynes Mean Kinetic Temperature (`dH = 83.144 kJ/mol`, `R = 8.314472 J/(mol*K)`) plus a `0.5 C` freeze floor:
-  - **`EXW`, `FCA`, `FOB`, `CIP`, `CIF`, `Sight LC` transit freezes:** Routes to **Batch Quarantine + ICC-A Cargo Insurance Claim** (never wrongly blocks a foreign supplier wire after origin carrier handover).
-  - **`DAP`, `DDP`, or pre-handover logger spikes:** Routes to **Supplier AP Wire Hold** pending disposition.
-- **MENA Pharma & Tender Credit Notes:** Operates as a pre-payment QA-to-Finance gate (not barcode-printing software) alongside **Egypt EDA Decrees 475/2025, 612/2026 & 480/2026**, **Saudi SFDA RSD** pack-level (`LSU`) serialization, **UAE Tatmeen**, **EU GDP**, and **UAE PINT-AE** 14-business-day credit-note workflows across qualifying tenders.
+- **Dual-Excursion & First-Carrier Handover Cold-Chain Routing (`USP <1079.2>`):** Checks every temperature logger interval with rule-based Haynes Mean Kinetic Temperature (`dH = 83.144 kJ/mol`, `R = 8.314472 J/(mol*K)`) plus a WHO/GDP `<= 0.5 C` freeze alarm:
+  - **Dual-Excursion QA Quarantine:** On `2 C to 8 C` `"Do Not Freeze"` biologics, a `-1.2 C` sub-zero dip plus a `14.6 C` (`47 min`) upper spike yields `Haynes MKT = 7.22 C` (pulled falsely below `8.0 C` by the `-1.2 C` dip) and triggers **QA Quarantine pending manufacturer stability assessment**.
+  - **First-Carrier Handover Timestamp + `CIP` vs. `FCA` / `FOB` Split:** Checks the first-carrier handover timestamp first. Post-handover under **`CIP`** prepares the seller-procured **`ICC (A)`** cargo insurance claim file (`$5,675.00`: `250 vials x $20.00` invoice value = `$5,000.00` base, insured to `>= $5,500.00` at `CIP` `110%` valuation, plus `$675.00` documented QA stability & survey schedule, subject to policy survey/sue-and-labor clauses) plus a **14-day Montreal Convention AWB carrier damage notice** without auto-blocking supplier wires unless pre-handover or defective seller thermal packaging applies. Under **`FCA` / `FOB`**, cargo claims depend on the buyer's own cargo policy. Pre-handover or **`DAP` / `DDP`** advises **Supplier Payment Hold** pending disposition.
+- **Document-Level MENA Pharma & Tender Verification:** Operates as a document-level pre-payment QA-to-Finance gate (zero direct government portal write-APIs and not barcode-printing software) alongside **Egypt EDA Decrees 475/2025 and 612/2026**, **Saudi SFDA RSD** pack-level (`LSU`) serialization, **UAE Tatmeen**, **EU GDP**, and **`UAE PINT-AE`** e-invoicing credit-note specification (`14-business-day` workflow) across qualifying tenders.
 
 ---
 
@@ -51,10 +51,10 @@ Included skill:
   - Reviews **5 closed shipment or batch packets from the last 90 days** (`0` ERP access required; automatic confidentiality with 1-page Mutual NDA available on request).
   - Delivers a line-by-line cash-leak ledger, evidence-backed dispute PDFs with cropped source scans, and balanced two-entry ERP draft CSVs within 72 hours.
   - **30-Day Setup Credit:** 100% of the Step 01 fee is credited toward Step 02 if upgraded within **30 calendar days**.
-  - **100% Cash-Only Refund Guarantee:** Refunded in full within 5 business days if the audit finds under `$1,000` direct recoverable cash in the 5 files or under `$10,000/yr` annualized across confirmed volume. Non-cash COGS corrections are explicitly excluded from the cash refund guarantee.
+  - **100% Cash-Only Refund Guarantee:** Refunded in full within 5 business days if the audit finds under `$1,000` across the 5 submitted packets OR under `$10,000/yr` annualized in Bucket 1 direct cash items (documented overcharges, post-handover cargo claim files, and contractual tender credit notes). Non-cash COGS corrections are explicitly excluded from the cash refund guarantee.
 - **Step 02: 21-Day Production Setup (`Scoped After Audit`):** Read-only ERP connector (`CUPELX_READER`) or shared-folder container deployment.
-- **Step 03: Ongoing Platform & Rule Maintenance (`Scoped After Audit`):** Continuous tariff, rate-card, customs, and cold-chain calibration.
-- **Door 1B CAS & ERP Partner Licensing:** **`$750/mo`** self-managed license covering **`250` packets/month** for MENA/GCC Outsourced CFO and Odoo / SAP Business One / NetSuite accounting firms ("Show Rules & Accounting Standards, Hide Proprietary Spine Wiring").
+- **Step 03: Ongoing Platform & Rule Maintenance (`Scoped After Audit`):** Fixed monthly single-tenant fee with zero per-user charges or variable AI usage/token overages; continuous tariff, rate-card, customs, and cold-chain calibration.
+- **Door 1B CAS & ERP Partner Licensing:** **`$750/mo`** self-managed license covering **`250` packets/month** for MENA/GCC Outsourced CFO and Odoo / SAP Business One / NetSuite accounting firms ("Show Rules & Accounting Standards, Hide Proprietary Engine Wiring").
 
 ### 90-Day Reference Benchmark (`$118,400` Total Separated Into 3 Buckets)
 
@@ -71,7 +71,7 @@ Included skill:
 | **Supported ERPs (Subledger-Safe)** | Odoo, SAP Business One, Oracle NetSuite, QuickBooks Online (`stock.landed.cost`, `OIPF`, `LandedCost`, `GL 1415`) | Manual re-keying or risky direct `GL 1410` postings | Unstructured JSON/CSV export without ERP subledger bifurcation | Legacy enterprise ERPs (`SAP ECC/S4`, `Oracle Fusion`), heavy middleware |
 | **Late-Bill COGS vs. Stock Split** | Balanced two-entry bifurcation (`DR 2115 + DR 2116 = CR 2000`; `DR 5110` sold COGS + native open-stock draft) | Delayed month-end manual journal entries corrupting inventory valuation | Extracts invoice totals only; no COGS vs. warehouse split | Post-payment variance reporting after wire release |
 | **MENA Customs & Port Controls** | Egypt Nafeza / ACID, Saudi Fasah / Saber / Mawani Decision 282, UAE Dubai Trade / Bayan, EIR gate timestamps | Spot-checks only; misses 6-of-7 free-day detention and forwarder markups | Reads PDF text without port tariff or EIR gate timestamp logic | U.S. / EU parcel and ocean focus; weak MENA customs & FX markup audit |
-| **Pharma CoA & Cold-Chain Routing** | 8-point pre-arrival CoA gate + USP `<1079.2>` Haynes MKT (`0.5 C` floor) + Incoterm routing (`CIP`/`EXW`/`FOB` -> `ICC-A` claim; `DAP`/`DDP` -> AP hold) | Visual PDF review; misses transposed lot strings and Incoterm claim routing | Uncalibrated OCR on CoA tables; no Haynes MKT or Incoterm separation | Not built for pharmaceutical CoA lot gating or cargo insurance routing |
+| **Pharma CoA & Cold-Chain Routing** | 8-point pre-arrival CoA gate + USP `<1079.2>` Haynes MKT (`7.22 C` dip check, `0.5 C` freeze alarm -> QA Quarantine) + first-carrier handover (`CIP` -> `ICC (A)` + 14-day Montreal Convention AWB notice; `FCA`/`FOB` -> buyer policy; `DAP`/`DDP` -> AP hold) | Visual PDF review; misses transposed lot strings and Incoterm claim routing | Uncalibrated OCR on CoA tables; no Haynes MKT or Incoterm separation | Not built for pharmaceutical CoA lot gating or cargo insurance routing |
 | **Entry & Commercial Model** | `$1,000` Founding Cohort (`$1,500` Standard) 72-Hour Historical Audit on 5 closed packets (`0` ERP access); Steps 2-3 `Scoped After Audit` | Internal payroll overhead and unrecovered leakage | Per-seat / per-token SaaS without cash-leak recovery | Multi-month IT implementation and annual enterprise lock-in |
 
 ---
